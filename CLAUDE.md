@@ -37,11 +37,11 @@ Subagents live in `agents/<agent-name>.md`, one file each, with frontmatter `nam
 
 ## Installation
 
-Skills and subagents are installed with Windows directory junctions, so edits in this repo take effect without copying:
+The repo is a plugin (`.claude-plugin/plugin.json`, with `"skills": ["."]` so top-level skill folders load). Install it with one Windows directory junction for the whole repo:
 
-- Each skill: `~/.claude/skills/<skill-name>` → `<repo>/<skill-name>`. A new skill needs its own junction:
-  `New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills\<skill-name>" -Target "C:\Users\tdkwo\projects\myskills\<skill-name>"`
-- All subagents: `~/.claude/agents` → `<repo>/agents` (one junction for the whole folder, so new agent files are picked up automatically).
+`New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills\myskills" -Target "<repo path>"`
+
+Claude Code loads it in place as `myskills@skills-dir`: skills from every top-level folder with a `SKILL.md`, and subagents from `agents/`. New skills and agents are picked up at the next session start or `/reload-plugins`, with no new junction. Plugin components are namespaced, e.g. `myskills:find-medspas` and `myskills:medspa-finder`.
 
 `~/.claude/skills/synced` is not from this repo; leave it alone.
 

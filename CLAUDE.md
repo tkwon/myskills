@@ -37,13 +37,16 @@ Subagents live in `agents/<agent-name>.md`, one file each, with frontmatter `nam
 
 ## Installation
 
-The repo is a plugin (`.claude-plugin/plugin.json`, with `"skills": ["."]` so top-level skill folders load). Install it with one Windows directory junction for the whole repo:
+The repo is a plugin (`.claude-plugin/plugin.json`, with `"skills": ["."]` so top-level skill folders load). Install it by cloning the whole repo into the skills folder:
 
-`New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills\myskills" -Target "<repo path>"`
+```powershell
+cd $env:USERPROFILE\.claude\skills
+git clone https://github.com/tkwon/myskills tomskill
+```
 
-Claude Code loads it in place as `myskills@skills-dir`: skills from every top-level folder with a `SKILL.md`, and subagents from `agents/`. New skills and agents are picked up at the next session start or `/reload-plugins`, with no new junction. Plugin components are namespaced, e.g. `myskills:find-medspas` and `myskills:medspa-finder`.
+The folder name is up to you. Claude Code loads it in place as `myskills@skills-dir`: skills from every top-level folder with a `SKILL.md`, and subagents from `agents/`. After a `git pull`, new skills and agents are picked up at the next session start or `/reload-plugins`. Plugin components are namespaced, e.g. `myskills:find-medspas` and `myskills:medspa-finder`.
 
-`~/.claude/skills/synced` is not from this repo; leave it alone.
+Don't also keep a `~/.claude/agents` junction to this repo's `agents/`, or each agent loads twice.
 
 ## Authoring
 

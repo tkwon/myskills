@@ -1,0 +1,6 @@
+{
+  "name": "myskills",
+  "description": "Personal Claude Code skills and subagents",
+  "author": { "name": "tkwon" },
+  "skills": ["."]
+}

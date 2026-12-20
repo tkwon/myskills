@@ -1,0 +1,12 @@
+{
+  "name": "myskills",
+  "owner": { "name": "tkwon" },
+  "description": "Personal Claude Code skills and subagents",
+  "plugins": [
+    {
+      "name": "myskills",
+      "source": "./",
+      "description": "Personal Claude Code skills and subagents"
+    }
+  ]
+}
